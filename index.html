@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЭЕШ Бэлтгэл</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fc;
+ color:#172554;
+}
+header{
+ background:#142c65;
+ color:white;
+ padding:22px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+header h2{margin:0}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:10px;
+}
+.hero{
+ background:linear-gradient(120deg,#142c65,#3879db);
+ color:white;
+ text-align:center;
+ padding:75px 20px;
+}
+.hero h1{font-size:38px}
+.hero p{font-size:18px}
+button{
+ background:#ffbd45;
+ border:0;
+ padding:13px 22px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.container{padding:40px 8%}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 5px 20px #0001;
+}
+.card h3{color:#2459ad}
+.quiz{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ margin-top:25px;
+}
+.option{
+ display:block;
+ padding:12px;
+ background:#edf3ff;
+ margin:10px 0;
+ border-radius:8px;
+ cursor:pointer;
+}
+footer{
+ background:#142c65;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🎓 ЭЕШ БЭЛТГЭЛ</h2>
+<nav>
+<a href="#home">Нүүр</a>
+<a href="#subjects">Хичээлүүд</a>
+<a href="#quiz">Тест</a>
+<a href="#about">Бидний тухай</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>ИРЭЭДҮЙГЭЭ ӨНӨӨДРӨӨС БЭЛД!</h1>
+<p>Элсэлтийн ерөнхий шалгалтад хамтдаа амжилттай бэлдэцгээе.</p>
+<button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+Хичээл үзэх
+</button>
+</section>
+
+<section class="container" id="subjects">
+<h2>📚 Бэлтгэх хичээлүүд</h2>
+<div class="cards">
+<div class="card">
+<h3>🧬 Биологи</h3>
+<p>Амьд бие, эс, эрхтэн тогтолцооны мэдлэгээ бататга.</p>
+</div>
+<div class="card">
+<h3>⚗️ Хими</h3>
+<p>Химийн урвал, элемент, нэгдлүүдийг судал.</p>
+</div>
+<div class="card">
+<h3>📐 Математик</h3>
+<p>Томьёо, бодлого, тооцооллоо сайжруул.</p>
+</div>
+<div class="card">
+<h3>🌍 Англи хэл</h3>
+<p>Үгийн сан, дүрэм, унших чадвараа хөгжүүл.</p>
+</div>
+</div>
+</section>
+
+<section class="container" id="quiz">
+<h2>📝 Жишиг тест</h2>
+<div class="quiz">
+<h3 id="question">1. Хүний биеийн хамгийн том эрхтэн аль вэ?</h3>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Дараагийн асуулт →</button>
+</div>
+</section>
+
+<section class="container" id="about">
+<h2>Бидний тухай</h2>
+<p>Энэхүү веб сайт нь сурагчдад ЭЕШ-ийн бэлтгэлээ зохион байгуулах, мэдлэгээ шалгах, ирээдүйн мэргэжлээ сонгоход туслах зорилготой.</p>
+</section>
+
+<footer>
+<p>© 2026 ЭЕШ БЭЛТГЭЛ | Амжилт хүсье! 🎓</p>
+</footer>
+
+<script>
+const questions=[
+{
+q:"Хүний биеийн хамгийн том эрхтэн аль вэ?",
+a:["Зүрх","Арьс","Уушги","Элэг"],
+c:1
+},
+{
+q:"Ургамал фотосинтез явуулахад юу хэрэгтэй вэ?",
+a:["Нарны гэрэл","Давс","Харанхуй","Хүчилтөрөгч"],
+c:0
+},
+{
+q:"Усны химийн томьёо аль вэ?",
+a:["CO2","O2","H2O","NaCl"],
+c:2
+},
+{
+q:"5 × 8 хэд вэ?",
+a:["35","40","45","50"],
+c:1
+}
+];
+let current=0;
+let score=0;
+let answered=false;
+
+function showQuestion(){
+ answered=false;
+ document.getElementById("result").textContent="";
+ document.getElementById("question").textContent=
+ (current+1)+". "+questions[current].q;
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ questions[current].a.forEach((answer,index)=>{
+ const b=document.createElement("button");
+ b.className="option";
+ b.style.width="100%";
+ b.style.textAlign="left";
+ b.textContent=answer;
+ b.onclick=()=>checkAnswer(index);
+ box.appendChild(b);
+ });
+}
+
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+ if(index===questions[current].c){
+ score++;
+ document.getElementById("result").textContent="🎉 Зөв хариуллаа!";
+ }else{
+ document.getElementById("result").textContent=
+ "❌ Буруу. Зөв хариулт: "+questions[current].a[questions[current].c];
+ }
+}
+
+function nextQuestion(){
+ if(!answered){
+ document.getElementById("result").textContent="Эхлээд хариултаа сонгоорой!";
+ return;
+ }
+ current++;
+ if(current>=questions.length){
+ document.getElementById("question").textContent="Тест дууслаа!";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("result").textContent=
+ "Таны оноо: "+score+" / "+questions.length;
+ return;
+ }
+ showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
