@@ -1,0 +1,225 @@
+﻿
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Миний ЭЕШ</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7ff;
+ color:#172554;
+}
+header{
+ background:#182b59;
+ color:white;
+ padding:22px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+header a{
+ color:white;
+ text-decoration:none;
+ margin-left:15px;
+}
+.hero{
+ padding:70px 20px;
+ text-align:center;
+ background:linear-gradient(120deg,#253d83,#5089e8);
+ color:white;
+}
+.hero h1{font-size:40px}
+.hero p{font-size:18px}
+.container{padding:40px 8%}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ box-shadow:0 4px 15px #0001;
+ text-align:center;
+}
+.card h2{color:#3264c5}
+button{
+ background:#3264c5;
+ color:white;
+ border:0;
+ padding:12px 22px;
+ border-radius:8px;
+ cursor:pointer;
+}
+button:hover{background:#1c438e}
+.quiz{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ max-width:650px;
+}
+.option{
+ display:block;
+ width:100%;
+ margin:10px 0;
+ background:#edf2ff;
+ color:#172554;
+ text-align:left;
+}
+.option:hover{background:#dce7ff}
+#result{font-weight:bold;margin-top:15px}
+footer{
+ background:#182b59;
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🎓 MY ЭЕШ</h2>
+<nav>
+<a href="#home">Нүүр</a>
+<a href="#lesson">Хичээл</a>
+<a href="#test">Тест</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>АМЖИЛТЫН ЗҮГ ХАМТДАА!</h1>
+<p>Өнөөдрөөс эхлэн ирээдүйнхээ төлөө бэлдэцгээе.</p>
+<button onclick="location.href='#lesson'">Эхлэх</button>
+</section>
+
+<section class="container" id="lesson">
+<h1>📚 Хичээлүүд</h1>
+<div class="cards">
+<div class="card">
+<h2>🧬 Биологи</h2>
+<p>Амьд бие ба байгалийн шинжлэх ухаан</p>
+</div>
+<div class="card">
+<h2>⚗️ Хими</h2>
+<p>Элемент ба химийн урвал</p>
+</div>
+<div class="card">
+<h2>📐 Математик</h2>
+<p>Тоо, томьёо, бодлого</p>
+</div>
+<div class="card">
+<h2>🌎 Англи хэл</h2>
+<p>Үгсийн сан ба дүрэм</p>
+</div>
+</div>
+</section>
+
+<section class="container" id="test">
+<h1>📝 Мэдлэгээ шалгаарай</h1>
+<div class="quiz">
+<h3 id="question"></h3>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="next()">Дараагийн асуулт</button>
+</div>
+</section>
+
+<footer>
+<p>© 2026 MY ЭЕШ | Бидний ирээдүй, бидний сонголт.</p>
+</footer>
+
+<script>
+const data=[
+{
+q:"Монгол Улсын нийслэл аль хот вэ?",
+a:["Дархан","Улаанбаатар","Эрдэнэт","Ховд"],
+c:1
+},
+{
+q:"Хүний биеийн цусыг шахдаг эрхтэн аль вэ?",
+a:["Уушги","Элэг","Зүрх","Бөөр"],
+c:2
+},
+{
+q:"2 + 8 хэд вэ?",
+a:["8","9","10","12"],
+c:2
+},
+{
+q:"Water гэдэг үг ямар утгатай вэ?",
+a:["Гал","Ус","Агаар","Газар"],
+c:1
+},
+{
+q:"Ургамал хоол тэжээлээ ямар үйл явцаар үүсгэдэг вэ?",
+a:["Амьсгал","Фотосинтез","Ууршилт","Хөдөлгөөн"],
+c:1
+}
+];
+
+let number=0;
+let score=0;
+let selected=false;
+
+function show(){
+ selected=false;
+ document.getElementById("result").textContent="";
+ document.getElementById("question").textContent=
+ (number+1)+". "+data[number].q;
+
+ let box=document.getElementById("answers");
+ box.innerHTML="";
+
+ data[number].a.forEach((answer,i)=>{
+ let btn=document.createElement("button");
+ btn.textContent=answer;
+ btn.className="option";
+ btn.onclick=()=>check(i);
+ box.appendChild(btn);
+ });
+}
+
+function check(i){
+ if(selected)return;
+ selected=true;
+
+ if(i===data[number].c){
+ score++;
+ document.getElementById("result").textContent="✅ Зөв хариуллаа!";
+ }else{
+ document.getElementById("result").textContent=
+ "❌ Зөв хариулт: "+data[number].a[data[number].c];
+ }
+}
+
+function next(){
+ if(!selected){
+ document.getElementById("result").textContent=
+ "Хариултаа эхлээд сонгоно уу!";
+ return;
+ }
+
+ number++;
+
+ if(number===data.length){
+ document.getElementById("question").textContent="🎉 Тест дууслаа!";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("result").textContent=
+ "Таны авсан оноо: "+score+"/"+data.length;
+ return;
+ }
+ show();
+}
+
+show();
+</script>
+
+</body>
+</html>
